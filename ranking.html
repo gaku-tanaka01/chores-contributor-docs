@@ -2,65 +2,175 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>作者自身のグループ の週間ランキング - 家事貢献記録bot</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'atlassian-blue': '#0052CC',
-            'atlassian-blue-hover': '#0065FF',
-            'atlassian-blue-light': '#DEEBFF',
-            'atlassian-neutral': '#172B4D',
-            'atlassian-neutral-light': '#6B778C',
-            'atlassian-neutral-lighter': '#DFE1E6',
-            'atlassian-neutral-lightest': '#F4F5F7',
-          }
-        }
-      }
-    }
-  </script>
-
-  
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <title>週間ランキング｜家事貢献記録bot</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="atl-page">
-  <main class="atl-main">
-    
-<header class="atl-header">
-  <div class="atl-hero">
-    <div>
-      <h1 class="atl-page-title">作者自身のグループ の週間ランキング</h1>
-      <p class="atl-hero-subtitle">2026-11-30 〜 2026-12-06 の集計結果です。</p>
+<body>
+  <a class="skip-link" href="#main">本文に移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html#how-to-use">使い方</a>
+        <a href="commands.html">コマンド</a>
+      </nav>
     </div>
-    <div class="atl-hero-cta">
-      <a class="atl-btn atl-btn--primary" href="index.html">トップへ戻る</a>
-      <a class="atl-btn atl-btn--ghost" href="tasks.html">タスク一覧</a>
+  </header>
+  <main id="main">
+    
+<div class="container inner-page reading-page">
+  <header class="page-intro">
+    <h1>週間ランキング</h1>
+    
+    <p><span class="sample-tag">サンプル</span> ひだまりハウスの架空の家事記録です。</p>
+    
+  </header>
+  
+  <section class="ranking-section" aria-labelledby="trend-title">
+    <h2 id="trend-title">曜日ごとの累計ポイント</h2>
+    <div class="chart-card">
+      <div class="trend-legend" aria-hidden="true">
+        <span>ゆい</span><span>はる</span><span>そら</span>
+      </div>
+      <div class="trend-plot" aria-hidden="true">
+        <div class="trend-scale"><span>3000</span><span>1500</span><span>0</span></div>
+        <div class="trend-days">
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 18.33%"></span><span style="--bar-height: 5.00%"></span><span style="--bar-height: 5.00%"></span>
+            </div>
+            <span class="trend-weekday">月</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 28.33%"></span><span style="--bar-height: 21.67%"></span><span style="--bar-height: 15.00%"></span>
+            </div>
+            <span class="trend-weekday">火</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 48.33%"></span><span style="--bar-height: 25.00%"></span><span style="--bar-height: 18.33%"></span>
+            </div>
+            <span class="trend-weekday">水</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 48.33%"></span><span style="--bar-height: 31.00%"></span><span style="--bar-height: 23.33%"></span>
+            </div>
+            <span class="trend-weekday">木</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 63.33%"></span><span style="--bar-height: 31.00%"></span><span style="--bar-height: 43.33%"></span>
+            </div>
+            <span class="trend-weekday">金</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 78.33%"></span><span style="--bar-height: 49.33%"></span><span style="--bar-height: 50.00%"></span>
+            </div>
+            <span class="trend-weekday">土</span>
+          </div>
+          
+          <div class="trend-day">
+            <div class="trend-bars">
+              <span style="--bar-height: 78.33%"></span><span style="--bar-height: 84.33%"></span><span style="--bar-height: 63.33%"></span>
+            </div>
+            <span class="trend-weekday">日</span>
+          </div>
+          
+        </div>
+      </div>
+      <details class="trend-data">
+        <summary>曜日ごとのポイントを表で見る</summary>
+        <div class="table-frame">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">曜日</th><th scope="col" class="numeric">ゆい</th><th scope="col" class="numeric">はる</th><th scope="col" class="numeric">そら</th></tr>
+            </thead>
+            <tbody>
+              
+              <tr><th scope="row">月</th><td class="numeric">550</td><td class="numeric">150</td><td class="numeric">150</td></tr>
+              
+              <tr><th scope="row">火</th><td class="numeric">850</td><td class="numeric">650</td><td class="numeric">450</td></tr>
+              
+              <tr><th scope="row">水</th><td class="numeric">1450</td><td class="numeric">750</td><td class="numeric">550</td></tr>
+              
+              <tr><th scope="row">木</th><td class="numeric">1450</td><td class="numeric">930</td><td class="numeric">700</td></tr>
+              
+              <tr><th scope="row">金</th><td class="numeric">1900</td><td class="numeric">930</td><td class="numeric">1300</td></tr>
+              
+              <tr><th scope="row">土</th><td class="numeric">2350</td><td class="numeric">1480</td><td class="numeric">1500</td></tr>
+              
+              <tr><th scope="row">日</th><td class="numeric">2350</td><td class="numeric">2530</td><td class="numeric">1900</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
-  </div>
-</header>
-
-<section class="atl-section">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">今週のランキング</h2>
-    
-    <p class="atl-text-muted">まだ誰も報告していません。あなたが最初の報告者になるチャンスです。</p>
-    
-  </div>
+  </section>
   
-  <div class="text-center py-12">
-    <p class="atl-text-muted italic">今週はまだ報告がありません。</p>
-  </div>
-  
-</section>
+  <section class="ranking-section" aria-labelledby="rank-title">
+    <h2 id="rank-title">日曜終了時点の順位</h2>
+    
+    <div class="table-frame">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">順位</th><th scope="col">名前</th><th scope="col" class="numeric">ポイント</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr class="first-place">
+            <td>1</td>
+            <th scope="row">はる</th>
+            <td class="numeric"><strong>2530pt</strong></td>
+          </tr>
+          
+          <tr>
+            <td>2</td>
+            <th scope="row">ゆい</th>
+            <td class="numeric"><strong>2350pt</strong></td>
+          </tr>
+          
+          <tr>
+            <td>3</td>
+            <th scope="row">そら</th>
+            <td class="numeric"><strong>1900pt</strong></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+</div>
 
   </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav aria-label="サービス情報">
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="https://github.com/gaku-tanaka01/chores-contributor-docs/issues">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

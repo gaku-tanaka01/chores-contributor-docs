@@ -2,128 +2,82 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>作者自身のグループ のタスク一覧 - 家事貢献記録bot</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'atlassian-blue': '#0052CC',
-            'atlassian-blue-hover': '#0065FF',
-            'atlassian-blue-light': '#DEEBFF',
-            'atlassian-neutral': '#172B4D',
-            'atlassian-neutral-light': '#6B778C',
-            'atlassian-neutral-lighter': '#DFE1E6',
-            'atlassian-neutral-lightest': '#F4F5F7',
-          }
-        }
-      }
-    }
-  </script>
-
-  
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <title>タスク一覧｜家事貢献記録bot</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="atl-page">
-  <main class="atl-main">
+<body>
+  <a class="skip-link" href="#main">本文に移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html#how-to-use">使い方</a>
+        <a href="commands.html">コマンド</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
     
-<header class="atl-header">
-  <div class="atl-hero">
-    <div>
-      <h1 class="atl-page-title">作者自身のグループ のタスク一覧</h1>
-      <p class="atl-hero-subtitle">
-        デフォルトのタスクに加えて、各グループ独自のポイント設定もサクッと確認できます。
-      </p>
-    </div>
-    <div class="atl-hero-cta">
-      <a class="atl-btn atl-btn--primary" href="index.html">トップへ戻る</a>
-      <a class="atl-btn atl-btn--ghost" href="commands.html">コマンド一覧</a>
-    </div>
-  </div>
-</header>
-
-<section class="atl-section">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">登録タスク</h2>
-    <p class="atl-text-muted">タスク名とポイントだけをシンプルに表示します。</p>
-  </div>
-  <div class="atl-table-wrapper">
-    <table class="atl-table atl-table-no-card">
+<div class="container inner-page reading-page">
+  <header class="page-intro">
+    <h1>タスク一覧</h1>
+    <p>作者自身のグループの設定例です。使っているグループの配点は、LINEでBotに <code>task</code> と送ると確認できます。</p>
+  </header>
+  
+  <div class="table-frame">
+    <table class="data-table">
       <thead>
-        <tr>
-          <th scope="col">タスク名</th>
-          <th scope="col">ポイント</th>
-        </tr>
+        <tr><th scope="col">タスク名</th><th scope="col" class="numeric">ポイント</th></tr>
       </thead>
       <tbody>
-      
-        <tr>
-          <td class="font-medium">ごはん作り</td>
-          <td>300</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">ゴミ出し</td>
-          <td>50</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">トイレ掃除</td>
-          <td>400</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">台所排水溝</td>
-          <td>80</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">床掃除</td>
-          <td>200</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">洗濯(ドラム式)</td>
-          <td>100</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">洗面台掃除</td>
-          <td>200</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">皿洗い</td>
-          <td>180</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">買い出し</td>
-          <td>250</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">風呂掃除</td>
-          <td>150</td>
-        </tr>
-      
-        <tr>
-          <td class="font-medium">風呂排水溝</td>
-          <td>300</td>
-        </tr>
-      
+        
+        <tr><th scope="row">ごはん作り</th><td class="numeric"><strong>300</strong></td></tr>
+        
+        <tr><th scope="row">ゴミ出し</th><td class="numeric"><strong>50</strong></td></tr>
+        
+        <tr><th scope="row">トイレ掃除</th><td class="numeric"><strong>400</strong></td></tr>
+        
+        <tr><th scope="row">台所排水溝</th><td class="numeric"><strong>80</strong></td></tr>
+        
+        <tr><th scope="row">床掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        
+        <tr><th scope="row">洗濯(ドラム式)</th><td class="numeric"><strong>100</strong></td></tr>
+        
+        <tr><th scope="row">洗面台掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        
+        <tr><th scope="row">皿洗い</th><td class="numeric"><strong>180</strong></td></tr>
+        
+        <tr><th scope="row">買い出し</th><td class="numeric"><strong>250</strong></td></tr>
+        
+        <tr><th scope="row">風呂掃除</th><td class="numeric"><strong>150</strong></td></tr>
+        
+        <tr><th scope="row">風呂排水溝</th><td class="numeric"><strong>300</strong></td></tr>
+        
       </tbody>
     </table>
   </div>
-</section>
+  
+</div>
 
   </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav aria-label="サービス情報">
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="https://github.com/gaku-tanaka01/chores-contributor-docs/issues">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

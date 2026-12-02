@@ -2,235 +2,168 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>家事貢献記録bot｜コマンド一覧</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'atlassian-blue': '#0052CC',
-            'atlassian-blue-hover': '#0065FF',
-            'atlassian-blue-light': '#DEEBFF',
-            'atlassian-neutral': '#172B4D',
-            'atlassian-neutral-light': '#6B778C',
-            'atlassian-neutral-lighter': '#DFE1E6',
-            'atlassian-neutral-lightest': '#F4F5F7',
-          }
-        }
-      }
-    }
-  </script>
-
-  
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <title>コマンド一覧｜家事貢献記録bot</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="atl-page">
-  <main class="atl-main">
-    
-<header class="atl-header">
-  <div class="atl-hero">
-    <div>
-      <h1 class="atl-page-title">@家事貢献記録bot コマンド一覧</h1>
-      <p class="atl-hero-subtitle">
-        LINEで使えるコマンドをまとめています。覚えておくと問題解決や調整がスムーズです。
-      </p>
+<body>
+  <a class="skip-link" href="#main">本文に移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html#how-to-use">使い方</a>
+        <a href="commands.html">コマンド</a>
+      </nav>
     </div>
-    <div class="atl-hero-cta">
-      <a class="atl-btn atl-btn--primary" href="index.html">トップへ戻る</a>
-      <a class="atl-btn atl-btn--ghost" href="tasks.html">タスク一覧</a>
-    </div>
+  </header>
+  <main id="main">
+    
+<div class="container inner-page">
+  <header class="page-intro">
+    <h1>コマンド一覧</h1>
+    <p>LINEグループで <code>@</code> を入力し、候補からBotを選びます。<br class="desktop-break">スペースを入れ、続けてタスク名やコマンドを入力します。</p>
+  </header>
+  <div class="reference-layout">
+    <nav class="reference-nav" aria-label="コマンドの目次">
+      <a href="#basic">家事を報告する・振り返る</a>
+      <a href="#tasks">タスク管理</a>
+      <a href="#temp">一時タスク</a>
+      <a href="#help">ヘルプ</a>
+    </nav>
+    <div class="reference-body">
+      <section class="command-section" id="basic">
+        <h2>家事を報告する・振り返る</h2>
+        
+<article class="command-row" id="家事報告">
+  <h3><span class="command-key">タスク名</span></h3>
+  <div>
+    <p>登録済みの家事を記録し、加算ポイントと今週の合計を確認できます。</p>
+    
+    <pre><code>@家事貢献記録bot 皿洗い</code></pre>
+    
   </div>
-</header>
+</article>
 
-<section class="atl-section" id="basic">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">基本的な使い方</h2>
-    <p class="atl-text-muted">報告・確認など、毎日使うコマンドをカード形式で整理しました。</p>
-  </div>
-  <div class="atl-feature-grid">
+<article class="command-row" id="me">
+  <h3><span class="command-key">me</span></h3>
+  <div>
+    <p>今週の自分のポイントと内訳を表示します。</p>
     
-    <article id="家事報告" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot 家事報告</div>
-      
-      <div class="atl-text-body mb-2">登録されているタスク名を入力すると、その家事を報告できます。タスク名の後にメモを追加することもできます。タスク名はかな/英語/タイプミス1文字まで自動補正されます。</div>
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        
-        <div class="atl-code-block">@家事貢献記録bot 皿洗い</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot 皿洗い 15分</div>
-        
-        
-      </div>
-      
-    </article>
-    
-    <article id="me" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot me</div>
-      
-      <div class="atl-text-body mb-2">今週の自分のポイントと内訳を表示します。</div>
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot me</div>
-        
-      </div>
-      
-    </article>
-    
-    <article id="top" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot top</div>
-      
-      <div class="atl-text-body mb-2">今週のグループ内ポイントランキングを表示します。</div>
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot top</div>
-        
-      </div>
-      
-    </article>
-    
-    <article id="取消" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot 取消</div>
-      
-      <div class="atl-text-muted text-sm mb-2">別名: 取り消し, キャンセル, cancel</div>
-      
-      <div class="atl-text-body mb-2">直前の報告を取り消します。</div>
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot 取消</div>
-        
-      </div>
-      
-    </article>
+    <pre><code>@家事貢献記録bot me</code></pre>
     
   </div>
-</section>
+</article>
 
-<section class="atl-section" id="tasks">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">タスク管理</h2>
-    <p class="atl-text-muted">タスクを追加・削除・確認するためのコマンドです。</p>
-  </div>
-  <div class="atl-feature-grid">
+<article class="command-row" id="top">
+  <h3><span class="command-key">top</span></h3>
+  <div>
+    <p>今週のグループ内ポイントランキングを表示します。</p>
     
-    <article id="task" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot task</div>
-      
-      <div class="atl-text-muted text-sm mb-2">別名: tasks</div>
-      
-      <div class="atl-text-body mb-2">登録されているタスク一覧とポイントを表示します。</div>
-      
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot task</div>
-        
-      </div>
-      
-    </article>
-    
-    <article id="add" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot add</div>
-      
-      <div class="atl-text-body mb-2">新しいタスクを追加します。</div>
-      
-      <div class="mb-2">
-        <div class="atl-text-muted text-sm font-medium mb-1">使い方:</div>
-        <div class="atl-code-block">@家事貢献記録bot add タスク名 ポイント</div>
-      </div>
-      
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot add 掃除機がけ 150</div>
-        
-      </div>
-      
-    </article>
-    
-    <article id="delete" class="atl-feature-card">
-      <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot delete</div>
-      
-      <div class="atl-text-body mb-2">登録されているタスクを削除します。登録されているタスク名と同じ表記のときだけ削除できます。</div>
-      
-      <div class="mb-2">
-        <div class="atl-text-muted text-sm font-medium mb-1">使い方:</div>
-        <div class="atl-code-block">@家事貢献記録bot delete タスク名</div>
-      </div>
-      
-      
-      <div>
-        <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-        
-        <div class="atl-code-block">@家事貢献記録bot delete 掃除機がけ</div>
-        
-      </div>
-      
-    </article>
+    <pre><code>@家事貢献記録bot top</code></pre>
     
   </div>
-</section>
+</article>
 
-<section class="atl-section" id="temp">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">一時タスク</h2>
-    <p class="atl-text-muted">臨時でポイントを追加したいとき</p>
+<article class="command-row" id="取消">
+  <h3><span class="command-key">取消</span></h3>
+  <div>
+    <p>直前の報告を取り消します。</p>
+    
+    <pre><code>@家事貢献記録bot 取消</code></pre>
+    <p class="command-hint">別名 <code>取り消し, キャンセル, cancel</code></p>
   </div>
-  <div class="atl-feature-card atl-feature-card--wide">
-    <div class="font-semibold text-atlassian-blue mb-2">@家事貢献記録bot temp</div>
-    <div class="atl-text-body mb-2">
-      タスク登録不要で、その場でポイントを追加できます。メンバーの突然の手伝いもすぐ記録。
-    </div>
-    <div class="atl-text-muted text-sm font-medium mb-1">使い方:</div>
-    <div class="atl-code-block">@家事貢献記録bot temp タスク名 ポイント</div>
-    <div class="atl-text-muted text-sm font-medium mt-3 mb-1">例:</div>
-    <div class="atl-code-block">@家事貢献記録bot temp 買い物 100</div>
-  </div>
-</section>
+</article>
 
-<section class="atl-section" id="help">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">ヘルプ</h2>
-    <p class="atl-text-muted">コマンド一覧を再表示したいときに使います。</p>
+      </section>
+      <section class="command-section" id="tasks">
+        <h2>タスク管理</h2>
+        
+<article class="command-row" id="task">
+  <h3><span class="command-key">task</span></h3>
+  <div>
+    <p>登録されているタスク一覧とポイントを表示します。</p>
+    
+    <pre><code>@家事貢献記録bot task</code></pre>
+    <p class="command-hint">別名 <code>tasks</code></p>
   </div>
-  <div class="atl-flag atl-flag--padded">
-    <div class="font-semibold mb-1">@家事貢献記録bot help</div>
-    <div class="atl-text-body mb-2">このページをLINE上で再表示します。</div>
-    <div class="atl-text-muted text-sm font-medium mb-1">例:</div>
-    <div class="atl-code-block">@家事貢献記録bot help</div>
-  </div>
-</section>
+</article>
 
-<section class="atl-section">
-  <div class="atl-link-box">
-    <div class="atl-text-body">
-      <div class="font-semibold mb-1">便利な機能</div>
-      <ul class="list-disc ml-6 space-y-1">
-        <li>タスク名はかな/英語/タイプミス1文字まで自動補正されます</li>
-        <li>家事報告時にメモを追加できます（例: @家事貢献記録bot 皿洗い 15分）</li>
-        <li>タスク名の大文字小文字は区別されません</li>
-      </ul>
+<article class="command-row" id="add">
+  <h3><span class="command-key">add</span></h3>
+  <div>
+    <p>新しいタスクを追加します。</p>
+    <p class="command-hint"><code>@家事貢献記録bot add タスク名 ポイント</code></p>
+    <pre><code>@家事貢献記録bot add 掃除機がけ 150</code></pre>
+    
+  </div>
+</article>
+
+<article class="command-row" id="edit">
+  <h3><span class="command-key">edit</span></h3>
+  <div>
+    <p>登録済みタスクの配点を変更します。タスク一覧に表示される名前を使ってください。</p>
+    <p class="command-hint"><code>@家事貢献記録bot edit タスク名 ポイント</code></p>
+    <pre><code>@家事貢献記録bot edit 掃除機がけ 200</code></pre>
+    
+  </div>
+</article>
+
+<article class="command-row" id="delete">
+  <h3><span class="command-key">delete</span></h3>
+  <div>
+    <p>登録済みのタスクを削除します。タスク一覧に表示される名前を使ってください。</p>
+    <p class="command-hint"><code>@家事貢献記録bot delete タスク名</code></p>
+    <pre><code>@家事貢献記録bot delete 掃除機がけ</code></pre>
+    
+  </div>
+</article>
+
+        <a href="tasks.html">タスク一覧の表示例</a>
+      </section>
+      <section class="command-section" id="temp">
+        <h2>一時タスク</h2>
+        <article class="command-row">
+          <h3><span class="command-key">temp</span></h3>
+          <div>
+            <p>今回の家事を指定したポイントで記録します。</p>
+            <p class="command-hint"><code>@家事貢献記録bot temp タスク名 ポイント</code></p>
+            <pre><code>@家事貢献記録bot temp 買い物 100</code></pre>
+          </div>
+        </article>
+      </section>
+      <section class="command-section" id="help">
+        <h2>ヘルプ</h2>
+        <article class="command-row">
+          <h3><span class="command-key">help</span></h3>
+          <div>
+            <p>BotがLINEのメッセージでコマンドの使い方を返信します。</p>
+            <pre><code>@家事貢献記録bot help</code></pre>
+          </div>
+        </article>
+      </section>
     </div>
   </div>
-</section>
+</div>
 
   </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav aria-label="サービス情報">
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="https://github.com/gaku-tanaka01/chores-contributor-docs/issues">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

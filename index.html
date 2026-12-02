@@ -2,278 +2,123 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>家事貢献記録bot | LINE公式アカウント紹介</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'atlassian-blue': '#0052CC',
-            'atlassian-blue-hover': '#0065FF',
-            'atlassian-blue-light': '#DEEBFF',
-            'atlassian-neutral': '#172B4D',
-            'atlassian-neutral-light': '#6B778C',
-            'atlassian-neutral-lighter': '#DFE1E6',
-            'atlassian-neutral-lightest': '#F4F5F7',
-          }
-        }
-      }
-    }
-  </script>
-
-  
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <title>家事貢献記録bot｜家事をしたら、LINEでひとこと。</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="atl-page">
-  <main class="atl-main">
+<body>
+  <a class="skip-link" href="#main">本文に移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html#how-to-use">使い方</a>
+        <a href="commands.html">コマンド</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
     
-<header class="atl-header">
-  <div class="atl-hero">
+<section class="container home-hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">家事をしたら、<br><span>LINEでひとこと。</span></h1>
+    <p>皿洗い、ゴミ出し、お風呂掃除。<br>いつもの<span class="keep-together">LINEグループ</span>に送るだけで、<br class="desktop-break">やった家事がポイントで残ります。</p>
+    <div class="actions">
+      <a class="button" href="#how-to-use">はじめ方を見る</a>
+      <a class="button button-outline" href="commands.html">コマンド一覧</a>
+    </div>
+  </div>
+  <div class="hero-demo">
+    <img src="kitchen.webp" width="1200" height="800" alt="">
+    <div class="demo-chat">
+      <p class="demo-label">LINEでの会話例</p>
+      <p class="message sent">@家事貢献記録bot 皿洗い</p>
+      <div class="reply">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <p class="message received">180ポイントが追加されました。<br>現在180ポイント</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onboarding" id="how-to-use" aria-labelledby="start-title">
+  <div class="container">
+    <h2 id="start-title">最初の家事を記録する</h2>
+    <ol class="steps" role="list">
+      <li>
+        <h3>Botをグループに招待</h3>
+        <p>運用者から共有されたリンクかQRコードでBotを友だち追加し、普段のLINEグループに招待します。</p>
+      </li>
+      <li>
+        <h3>やった家事を送る</h3>
+        <p>グループで <code>@</code> を入力して、候補からBotを選びます。スペースを入れ、<code>皿洗い</code> と送信します。</p>
+      </li>
+      <li>
+        <h3>返信でポイントを確認</h3>
+        <p>初期設定では皿洗いは180ポイント。加わったポイントと今週の合計が返信で分かります。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="container weekly" id="features" aria-labelledby="weekly-title">
+  <div>
+    <h2 id="weekly-title">一週間の家事を<br>振り返る。</h2>
+    <p>集計は月曜始まり。毎日の報告がたまったら、いつものグループで確認できます。</p>
+  </div>
+  <div>
+    <dl class="quick-commands">
+      <div>
+        <dt><a class="command-key" href="commands.html#me">me</a></dt>
+        <dd><strong>自分のポイントと内訳</strong><span>今週、自分が記録した家事を見返せます。</span></dd>
+      </div>
+      <div>
+        <dt><a class="command-key" href="commands.html#top">top</a></dt>
+        <dd><strong>グループの週間ランキング</strong><span>メンバーの週間ポイントを一覧で見られます。</span></dd>
+      </div>
+      <div>
+        <dt><a class="command-key" href="commands.html#task">task</a></dt>
+        <dd><strong>タスク一覧と配点</strong><span>このグループに登録されている家事と配点を確認できます。</span></dd>
+      </div>
+    </dl>
+    
+    <div class="example-links">
+      <a href="tasks.html">タスク一覧の表示例</a>
+      <a href="ranking.html">週間ランキングのサンプル</a>
+    </div>
+    
+  </div>
+</section>
+
+<aside class="container policy-note" id="safety" aria-label="サービスの運営とデータの取り扱い">
+  <details>
+    <summary>安全性と運営ポリシー</summary>
     <div>
-      <h1 class="atl-page-title">家事貢献記録bot</h1>
-      <p class="atl-hero-subtitle">
-        LINEグループで「ありがとう」が回る家事文化をつくる、共同生活に特化した家事記録サポートBOTです。
-      </p>
+      <p>家事の記録と可視化のためのBotです。外部サービスへの誘導や広告配信は目的としていません。自動通知は必要最低限にし、ポイントは金銭や報酬と連動しません。</p>
+      <p>賭博・金融商品・医療行為などの機能はありません。LINEプラットフォームの利用規約・ガイドラインに沿ってご利用ください。</p>
+      <p>家事内容・ポイント・ユーザーIDなど、サービス提供に必要な情報を扱います。取得した情報の取り扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
     </div>
-    <div class="atl-hero-cta">
-      <a class="atl-btn atl-btn--primary" href="commands.html">使い方を見る</a>
-      <a class="atl-btn atl-btn--ghost" href="tasks.html">タスク一覧</a>
-    </div>
-  </div>
-</header>
-
-<section class="atl-section" id="overview">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">このBOTについて</h2>
-    <p class="atl-text-muted">LINEグループに招待して、報告するだけで自動集計。</p>
-  </div>
-  <div class="atl-grid atl-grid--gap">
-    <div class="atl-box atl-box--accent atl-box--lift">
-      <p class="atl-text-body">
-        「家事貢献記録bot」は、シェアハウス・同棲・家族など、複数人で暮らすグループの家事をLINE上で記録し、貢献度を見える化するLINE公式アカウントです。
-      </p>
-      <p class="atl-text-body">
-        BOTをグループトークに招待し、家事をした人が報告するだけで、だれが・いつ・どんな家事をしたかをポイント付きで記録し、日別・月別のランキングとして確認できます。
-      </p>
-      <p class="atl-text-muted">
-        ※ポイントは「家事への貢献度」を示す指標であり、金銭や報酬とは連動しません。
-      </p>
-    </div>
-    <div class="atl-flag atl-flag--padded">
-      <strong>目的</strong><br />
-      共同生活の中で見えにくい家事を「見える化」し、「やってくれてありがとう」の自然なコミュニケーションを支援します。
-    </div>
-  </div>
-</section>
-
-<section class="atl-section" id="features">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">家事貢献記録botでできること</h2>
-    <p class="atl-text-muted">タスク記録・集計・ランキング・管理をスマートに支援します。</p>
-  </div>
-  <div class="atl-feature-grid">
-    <article class="atl-feature-card">
-      <p class="atl-feature-card__eyebrow">タスク記録</p>
-      <p>
-        登録された家事タスクに対してポイントを設定し、実施するたびにLINEから報告するだけで自動的に記録されます。
-      </p>
-    </article>
-    <article class="atl-feature-card">
-      <p class="atl-feature-card__eyebrow">ランキング</p>
-      <p>
-        日別・週別・月別のランキングで貢献度の変化を可視化し、偏りの有無をチェックできます。
-      </p>
-    </article>
-    <article class="atl-feature-card">
-      <p class="atl-feature-card__eyebrow">メンバー履歴</p>
-      <p>
-        メンバーごとの累計ポイントや直近の実施履歴を確認し、気づきを文章化する材料になります。
-      </p>
-    </article>
-    <article class="atl-feature-card">
-      <p class="atl-feature-card__eyebrow">管理者の自由度</p>
-      <p>
-        管理者はタスク追加・ポイント調整をいつでも実行可能。グループ単位で外部公開しない設計です。
-      </p>
-    </article>
-  </div>
-  <div class="atl-link-box atl-link-box--inline">
-    <div class="atl-text-body">
-      詳細なコマンド一覧やタスク設定の仕様は
-      <a class="atl-link" href="commands.html">コマンド一覧</a> /
-      <a class="atl-link" href="tasks.html">タスク一覧</a>
-      をご確認ください。
-    </div>
-  </div>
-</section>
-
-<section class="atl-section" id="use-cases">
-  <div class="atl-section-head">
-    <h2 class="atl-section-title">想定している利用シーン</h2>
-    <p class="atl-text-muted">シェアハウス、同棲、実家、それぞれに合わせた運用を想定。</p>
-  </div>
-  <div class="atl-card-grid">
-    <article class="atl-usecase-card">
-      <h3>シェアハウス</h3>
-      <p>
-        5人前後で掃除・ゴミ出し・買い出しなどを見える化。頑張りに気づき、率直な話し合いのきっかけになります。
-      </p>
-    </article>
-    <article class="atl-usecase-card">
-      <h3>同棲・新婚生活</h3>
-      <p>
-        2人暮らしの偏りをポイントで可視化し、感情的になりすぎず対話を進める材料に。
-      </p>
-    </article>
-    <article class="atl-usecase-card">
-      <h3>実家・家族</h3>
-      <p>
-        実家の「手伝い」を可視化して、子どもも含めた家族全員で家事文化を育てる取り組みに活用できます。未成年は保護者とルールを決めて安全に利用してください。
-      </p>
-    </article>
-  </div>
-  <p class="atl-text-muted atl-text-note">
-    ※本サービスは家事分担の「公平さ」を数値化するのではなく、「感謝し合える関係づくり」を支援することを意図しています。
-  </p>
-</section>
-
-<section class="atl-section" id="how-to-use">
-        <h2 class="atl-section-title">基本的な使い方</h2>
-
-        <ol>
-          <li>
-            <strong>BOTを友だち追加</strong><br />
-            公開後に付与される友だち追加リンクまたはQRコードから、「家事貢献記録bot」を友だち追加します。
-          </li>
-          <li>
-            <strong>家事を共有するメンバーとのグループを作成</strong><br />
-            シェアハウスや家族など、家事を一緒にするメンバーでLINEグループを作成します。
-          </li>
-          <li>
-            <strong>グループにBOTを招待</strong><br />
-            作成したグループトークに「家事貢献記録bot」を招待します。<br />
-            家事の記録やランキングは、原則としてこのグループ内でのみ利用されます。
-          </li>
-          <li>
-            <strong>家事をしたらメッセージで報告</strong><br />
-            例として、掃除機がけをして150ポイント分の家事をした場合は、次のように送信します。
-            <span class="atl-code-block">@家事貢献記録bot add 掃除機がけ 150</span>
-            BOTが「掃除機がけ（150pt）を記録しました。今日の合計は◯◯ptです。」のように返信し、自動で記録されます。
-          </li>
-          <li>
-            <strong>ランキングや履歴の確認</strong><br />
-            集計用のコマンドを送ることで、期間ごとのランキングや、最近の実施履歴を確認できます。<br />
-            実際に利用できるコマンドは、
-            <a class="atl-link" href="commands.html">コマンド一覧ページ</a> を参照してください。
-          </li>
-        </ol>
-      </section>
-
-      
-      <section class="atl-section" id="safety">
-        <h2 class="atl-section-title">安全性と運営ポリシー</h2>
-
-        <div class="atl-box">
-          <h3>1. LINEユーザーの不利益につながらない設計</h3>
-          <ul>
-            <li>本BOTは家事の記録と可視化に特化しており、外部サービスへの誘導や広告配信を目的としていません。</li>
-            <li>ポイントはあくまで生活の中での「貢献度」を表す目安であり、金銭的価値や報酬とは連動しません。</li>
-            <li>過度な通知やスパム行為を避けるため、BOTからの自動送信メッセージは必要最低限としています。</li>
-          </ul>
-        </div>
-
-        <div class="atl-box">
-          <h3>2. 法令・LINE利用規約への配慮</h3>
-          <ul>
-            <li>賭博・金融商品・医療行為など、法令上の規制対象となる機能は一切実装していません。</li>
-            <li>ユーザーを不安にさせるような表現や、誤解を招く金銭表現は使用しません。</li>
-            <li>LINEプラットフォームの利用規約・ガイドラインに反する用途での利用は許可していません。</li>
-          </ul>
-        </div>
-
-        <div class="atl-box">
-          <h3>3. 個人情報の取り扱い</h3>
-          <ul>
-            <li>家事内容・ポイント・ユーザーIDなど、サービス提供に必要な最小限の情報のみを扱います。</li>
-            <li>取得した情報を第三者に提供・販売することはありません。</li>
-            <li>
-              データの取り扱いについては
-              <a class="atl-link" href="privacy.html">プライバシーポリシー</a> に詳細を記載しています。
-            </li>
-          </ul>
-        </div>
-
-        <div class="atl-link-box">
-          <strong>利用規約・プライバシーポリシー</strong><br />
-          <a class="atl-link" href="terms.html">利用規約</a> /
-          <a class="atl-link" href="privacy.html">プライバシーポリシー</a>
-        </div>
-      </section>
-
-      
-      <section class="atl-section" id="examples">
-        <h2 class="atl-section-title">実際の利用イメージ</h2>
-
-        <p class="atl-text-body">
-          開発者が実際に運用しているシェアハウスでの利用状況をもとに、
-          ランキング画面やタスク一覧の例を公開しています。
-        </p>
-
-        <div class="atl-link-box">
-          <p class="atl-text-body">
-            <a class="atl-link" href="ranking.html">ランキング画面の例</a> /
-            <a class="atl-link" href="tasks.html">タスク設定の例</a>
-          </p>
-          <p class="atl-text-muted">
-            ※実際のデータを一部加工したサンプルであり、個人が特定される情報は含まれていません。
-          </p>
-        </div>
-      </section>
-
-      
-      <section class="atl-section" id="faq">
-        <h2 class="atl-section-title">よくあるご質問</h2>
-
-        <div class="atl-box">
-          <p><strong>Q. 利用に費用はかかりますか？</strong><br />
-            A. 現時点では、家事貢献記録botの利用に料金はかかりません。追加アプリのインストールや課金も不要です。
-          </p>
-        </div>
-
-        <div class="atl-box">
-          <p><strong>Q. 子どもでも使えますか？</strong><br />
-            A. 主に大人向けのシェアハウスや同棲・家族での利用を想定しています。未成年の方が利用する場合は、保護者の方と一緒にルールを決めてご利用ください。
-          </p>
-        </div>
-
-        <div class="atl-box">
-          <p><strong>Q. どこに問い合わせればよいですか？</strong><br />
-            A.
-            不具合のご報告やご要望は、開発者のGitHubリポジトリ
-            <a class="atl-link" href="https://github.com/gaku-tanaka01/chores-contributor">gaku-tanaka01/chores-contributor</a>
-            のIssueから受け付けています。
-          </p>
-        </div>
-      </section>
-
-      <footer class="atl-footer">
-        <div>家事貢献記録bot - Chores Contributor</div>
-        <div>本ページは、LINE公式アカウント審査および利用者向けの紹介を目的として作成されています。</div>
-        <div>
-          技術仕様やコマンドの詳細は
-          <a class="atl-link" href="commands.html">コマンド一覧</a> /
-          <a class="atl-link" href="https://gaku-tanaka01.github.io/chores-contributor-docs/">開発者向けドキュメント</a>
-          をご覧ください。
-        </div>
-      </footer>
+  </details>
+</aside>
 
   </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>家事貢献記録bot</span>
+      </a>
+      <nav aria-label="サービス情報">
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="https://github.com/gaku-tanaka01/chores-contributor-docs/issues">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
