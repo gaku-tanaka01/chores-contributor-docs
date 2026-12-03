@@ -10,6 +10,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="brand-icon.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
+  <script src="filter.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">本文に移動</a>
@@ -63,6 +64,7 @@
         <li>LINEのユーザーID</li>
         <li>参加しているグループのID</li>
         <li>記録された家事タスクやポイント情報</li>
+        <li>友だち追加・ブロック・メッセージ受信などのイベントの種別、日時、送信元ID</li>
         <li>タスク実行時のメッセージ内容（タスク名、ポイント、メモなど）</li>
       </ul>
     </div>
@@ -79,7 +81,7 @@
         <li>家事貢献ポイントの集計・ランキング表示</li>
         <li>タスク定義の管理と表示</li>
         <li>不具合対応・改善のためのログ解析</li>
-        <li>サービス品質の向上</li>
+        <li>友だち追加後の利用状況の集計とサービス品質の向上</li>
       </ul>
     </div>
   </section>
@@ -107,7 +109,7 @@
     <div class="policy-body">
       <p>本Botは、以下の外部サービスを利用しています。</p>
       <ul>
-        <li>データベース・ホスティング：クラウドサービス（Supabase、Render等）</li>
+        <li>データベース・ホスティング：Supabase、Google Cloud（Cloud Run、Cloud Tasks）</li>
         <li>メッセージングプラットフォーム：LINE Messaging API</li>
       </ul>
       <p>これらのサービスは、それぞれのプライバシーポリシーに従ってデータを処理します。</p>

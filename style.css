@@ -28,6 +28,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { display: flex; flex-direction: column; min-block-size: 100svh; margin: 0; background: var(--paper); color: var(--ink); }
+body:has(.fragment-highlight) { padding-block-end: var(--fragment-scroll-room, 0px); }
 main { flex: 1; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
@@ -403,12 +404,52 @@ details[open] > .disclosure::after {
   transform: translateY(.11em) rotate(-135deg);
   border-color: var(--action-strong);
 }
+.fragment-highlight { position: relative; scroll-margin-block: 1rem; }
+.fragment-highlight[tabindex="-1"]:focus-visible { outline: none; }
+.fragment-highlight::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 2px solid #08a4b7;
+  border-radius: var(--radius);
+  pointer-events: none;
+  content: "";
+  animation: fragment-highlight-fade 1200ms linear both;
+}
+.command-row.fragment-highlight::after { inset: 0 -.55rem .25rem; }
+:is(.command-section, .policy-section, .reference-nav).fragment-highlight::after { inset: -.35rem -.65rem; }
+@property --fragment-highlight-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -120deg;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-composite: exclude) {
+    .fragment-highlight::after {
+      border: 0;
+      padding: 2px;
+      background: conic-gradient(from var(--fragment-highlight-angle, -120deg),
+        #14acbb42 0deg, #16b4c799 22deg, #08a4b7 56deg, #33cbd5 77deg, #14acbb42 80deg 360deg);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation-name: fragment-highlight-fade, fragment-highlight-travel;
+    }
+  }
+}
+@keyframes fragment-highlight-fade {
+  0%, 52% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes fragment-highlight-travel {
+  to { --fragment-highlight-angle: 240deg; }
+}
 .disclosure-panel { border-block: 1px solid var(--line); }
 .disclosure-content { padding: .15rem .65rem .85rem; color: var(--muted); }
 .disclosure-content p + p { margin-block-start: .55rem; }
 
 .command-row { border-block-end: 1px solid var(--line); }
 .command-row[open] { padding-block-end: .25rem; }
+:is(.command-row, .disclosure-panel)[open] { border-block-end: 0; }
 .command-trigger {
   grid-template-columns: minmax(0, 1fr) auto auto;
   padding-inline: .55rem;
@@ -437,7 +478,12 @@ details[open] > .disclosure::after {
   outline-color: transparent;
   outline-offset: -2px;
   background: var(--action-tint);
-  box-shadow: inset 3px 0 var(--action);
+}
+.quick-links a:focus-visible > span,
+.disclosure:focus-visible:not(.command-trigger),
+.command-trigger:focus-visible > span {
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 
 .page-note { padding: .9rem 1rem; border-radius: var(--radius); background: var(--warm); }
@@ -587,4 +633,5 @@ details[open] > .disclosure::after {
 }
 @media (forced-colors: active) {
   .button-primary:focus-visible, .quick-links a:focus-visible, .disclosure:focus-visible { outline-color: Highlight; }
+  .fragment-highlight::after { border-color: Highlight; }
 }
