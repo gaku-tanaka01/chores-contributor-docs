@@ -31,10 +31,7 @@ code { font-family: ui-monospace, "Noto Sans Mono CJK JP", monospace; }
 .header-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .header-inner { min-height: 4.75rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 800; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: .72rem; background: var(--green); }
-.brand-mark span { position: relative; width: 1.15rem; height: .82rem; border-radius: .35rem; background: var(--accent); }
-.brand-mark span::before { content: ""; position: absolute; top: .34rem; left: .36rem; width: .13rem; height: .13rem; border-radius: 50%; background: var(--green); box-shadow: .3rem 0 var(--green); }
-.brand-mark span::after { content: ""; position: absolute; bottom: -.16rem; left: .3rem; width: .32rem; height: .32rem; background: var(--accent); transform: skewY(-35deg); }
+.brand-mark { display: block; flex: none; width: 2.25rem; height: auto; border-radius: .72rem; }
 .site-nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: .875rem; font-weight: 700; }
 .site-nav a, .site-footer nav a { color: var(--muted); text-decoration: none; }
 .site-nav a:hover, .site-footer nav a:hover { color: var(--green); text-decoration: underline; }
@@ -58,7 +55,6 @@ code { font-family: ui-monospace, "Noto Sans Mono CJK JP", monospace; }
 .sent { justify-self: end; margin-left: 1.2rem; border-bottom-right-radius: .18rem; background: var(--accent); }
 .reply { display: flex; align-items: end; gap: .38rem; }
 .reply .brand-mark { width: 1.625rem; border-radius: .55rem; }
-.reply .brand-mark span { scale: .73; }
 .received { border: 1px solid var(--line); border-bottom-left-radius: .18rem; background: var(--white); }
 
 .onboarding { background: var(--wash); border-block: 1px solid var(--line); padding-block: clamp(2.75rem, 6vw, 4.75rem); }
