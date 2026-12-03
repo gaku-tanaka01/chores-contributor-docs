@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <meta name="description" content="家事の記録、取り消し、ポイント確認。やりたいことからLINEで送るコマンドと入力例を探せます。">
+  <meta name="theme-color" content="#fcfeff">
   <title>コマンド一覧｜家事貢献記録bot</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="brand-icon.png" sizes="180x180">
@@ -15,57 +16,61 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="index.html#how-to-use">使い方</a>
-        <a href="commands.html">コマンド</a>
+        <a href="commands.html" aria-label="コマンド一覧" aria-current="page">コマンド</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     
-<div class="container inner-page" data-filter>
+<div class="container inner-page reference-page" data-filter>
   <header class="page-intro">
     <h1>コマンド一覧</h1>
-    <p>LINEで <code>@</code> からBotを選び、スペースの後に<span class="keep-together">コマンド</span>を入力します。</p>
+    <p>LINEで <kbd translate="no">@</kbd> からBotを選び、<span class="keep-together">スペースとコマンド</span>を入力します。</p>
   </header>
-  <form class="search-form" role="search" data-filter-form hidden>
-    <label for="command-search">コマンドを探す</label>
-    <div class="search-controls">
-      <input type="search" id="command-search" placeholder="例：取り消し、配点、me" autocomplete="off">
-      <button class="button button-outline" type="reset">クリア</button>
-    </div>
-    <p class="search-status" role="status"></p>
-  </form>
+
   <div class="reference-layout">
+    <form class="search-form" role="search" data-filter-form hidden>
+      <label for="command-search">やりたいことを探す</label>
+      <div class="search-controls">
+        <input type="search" id="command-search" name="q" aria-controls="command-results" placeholder="例：取り消し、配点、me" autocomplete="off" spellcheck="false">
+        <button class="search-clear" type="reset" hidden>クリア</button>
+      </div>
+      <p class="search-status" role="status"></p>
+    </form>
+
     <nav class="reference-nav" id="command-index" aria-labelledby="command-index-title" tabindex="-1" data-filter-nav>
       <h2 id="command-index-title">目次</h2>
       <ul class="reference-links">
-        <li><a href="#basic"><span>報告・確認</span> <small>記録・順位・取消</small></a></li>
-        <li><a href="#tasks"><span>タスク管理</span> <small>一覧・追加・配点</small></a></li>
-        <li><a href="#temp"><span>一時タスク</span> <small>今回だけポイント</small></a></li>
-        <li><a href="#help"><span>ヘルプ</span> <small>LINEで使い方</small></a></li>
+        <li><a href="#basic">報告・確認</a></li>
+        <li><a href="#tasks">タスク管理</a></li>
+        <li><a href="#temp">一時タスク</a></li>
+        <li><a href="#help">ヘルプ</a></li>
       </ul>
     </nav>
-    <div class="reference-body">
+
+    <div class="reference-body" id="command-results">
       <section class="command-section" id="basic" tabindex="-1" data-filter-group>
         
 <div class="command-section-heading">
   <h2>報告・確認</h2>
-  <a class="command-index-link" href="#command-index"><span aria-hidden="true">↑</span> 目次へ</a>
+  <a class="command-index-link" href="#command-index">目次へ <span aria-hidden="true">↑</span></a>
 </div>
 
         
 <details class="command-row" id="家事報告" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>家事を報告する</span>
-    <code class="command-key">タスク名</code>
+    <code class="command-key" translate="no">タスク名</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">皿洗い</span></code>
     
-    <pre><code>@家事貢献記録bot 皿洗い</code></pre>
     <p>加算ポイントと今週の合計が返信されます。</p>
     
   </div>
@@ -74,12 +79,13 @@
 <details class="command-row" id="me" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>自分のポイントと内訳を見る</span>
-    <code class="command-key">me</code>
+    <code class="command-key" translate="no">me</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">me</span></code>
     
-    <pre><code>@家事貢献記録bot me</code></pre>
-    <p>今週の自分の記録を表示します。</p>
+    <p>今週の自分のポイントと家事の内訳を表示します。</p>
     
   </div>
 </details>
@@ -87,12 +93,13 @@
 <details class="command-row" id="top" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>週間ランキングを見る</span>
-    <code class="command-key">top</code>
+    <code class="command-key" translate="no">top</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">top</span></code>
     
-    <pre><code>@家事貢献記録bot top</code></pre>
-    <p>今週のグループ内の順位を表示します。</p>
+    <p>今週のグループ内の順位を表示します。集計は月曜始まりです。</p>
     
   </div>
 </details>
@@ -100,13 +107,14 @@
 <details class="command-row" id="取消" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>直前の報告を取り消す</span>
-    <code class="command-key">取消</code>
+    <code class="command-key" translate="no">取消</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">取消</span></code>
     
-    <pre><code>@家事貢献記録bot 取消</code></pre>
-    
-    <p class="command-hint">別名 <code>取り消し、キャンセル、cancel</code></p>
+    <p>このグループで直前に送った自分の家事報告を取り消します。</p>
+    <p class="command-hint">別名 <code translate="no">取り消し、キャンセル、cancel</code></p>
   </div>
 </details>
 
@@ -115,31 +123,33 @@
         
 <div class="command-section-heading">
   <h2>タスク管理</h2>
-  <a class="command-index-link" href="#command-index"><span aria-hidden="true">↑</span> 目次へ</a>
+  <a class="command-index-link" href="#command-index">目次へ <span aria-hidden="true">↑</span></a>
 </div>
 
         
 <details class="command-row" id="task" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>タスク一覧と配点を見る</span>
-    <code class="command-key">task</code>
+    <code class="command-key" translate="no">task</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">task</span></code>
     
-    <pre><code>@家事貢献記録bot task</code></pre>
     
-    <p class="command-hint">別名 <code>tasks</code></p>
+    <p class="command-hint">別名 <code translate="no">tasks</code></p>
   </div>
 </details>
 
 <details class="command-row" id="add" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>新しいタスクを追加する</span>
-    <code class="command-key">add</code>
+    <code class="command-key" translate="no">add</code>
   </summary>
   <div class="command-detail">
-    <p class="command-hint"><code>add タスク名 ポイント</code></p>
-    <pre><code>@家事貢献記録bot add 掃除機がけ 150</code></pre>
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">add 掃除機がけ 150</span></code>
+    <p class="command-hint"><code translate="no">add タスク名 ポイント</code></p>
     
     
   </div>
@@ -148,11 +158,12 @@
 <details class="command-row" id="edit" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>タスクの配点を変える</span>
-    <code class="command-key">edit</code>
+    <code class="command-key" translate="no">edit</code>
   </summary>
   <div class="command-detail">
-    <p class="command-hint"><code>edit タスク名 ポイント</code></p>
-    <pre><code>@家事貢献記録bot edit 掃除機がけ 200</code></pre>
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">edit 掃除機がけ 200</span></code>
+    <p class="command-hint"><code translate="no">edit タスク名 ポイント</code></p>
     <p>タスク一覧に表示される名前を使ってください。</p>
     
   </div>
@@ -161,34 +172,36 @@
 <details class="command-row" id="delete" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>タスクを削除する</span>
-    <code class="command-key">delete</code>
+    <code class="command-key" translate="no">delete</code>
   </summary>
   <div class="command-detail">
-    <p class="command-hint"><code>delete タスク名</code></p>
-    <pre><code>@家事貢献記録bot delete 掃除機がけ</code></pre>
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">delete 掃除機がけ</span></code>
+    <p class="command-hint"><code translate="no">delete タスク名</code></p>
     <p>タスク一覧に表示される名前を使ってください。</p>
     
   </div>
 </details>
 
-        <a class="button button-outline task-list-link" href="tasks.html">タスク一覧の表示例</a>
+        <a class="task-list-link" href="tasks.html">タスク一覧の表示例</a>
       </section>
       <section class="command-section" id="temp" tabindex="-1" data-filter-group>
         
 <div class="command-section-heading">
   <h2>一時タスク</h2>
-  <a class="command-index-link" href="#command-index"><span aria-hidden="true">↑</span> 目次へ</a>
+  <a class="command-index-link" href="#command-index">目次へ <span aria-hidden="true">↑</span></a>
 </div>
 
         
 <details class="command-row" id="temp-command" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>今回だけポイントを付ける</span>
-    <code class="command-key">temp</code>
+    <code class="command-key" translate="no">temp</code>
   </summary>
   <div class="command-detail">
-    <p class="command-hint"><code>temp タスク名 ポイント</code></p>
-    <pre><code>@家事貢献記録bot temp 買い物 100</code></pre>
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">temp 買い物 100</span></code>
+    <p class="command-hint"><code translate="no">temp タスク名 ポイント</code></p>
     
     
   </div>
@@ -199,18 +212,19 @@
         
 <div class="command-section-heading">
   <h2>ヘルプ</h2>
-  <a class="command-index-link" href="#command-index"><span aria-hidden="true">↑</span> 目次へ</a>
+  <a class="command-index-link" href="#command-index">目次へ <span aria-hidden="true">↑</span></a>
 </div>
 
         
 <details class="command-row" id="help-command" data-filter-item>
   <summary class="disclosure command-trigger">
     <span>LINEで使い方を見る</span>
-    <code class="command-key">help</code>
+    <code class="command-key" translate="no">help</code>
   </summary>
   <div class="command-detail">
+    <p class="message-label">LINEで送る例</p>
+    <code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">help</span></code>
     
-    <pre><code>@家事貢献記録bot help</code></pre>
     <p>BotがLINEのメッセージで使い方を返信します。</p>
     
   </div>
@@ -226,8 +240,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" loading="lazy" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav aria-label="サービス情報">
         <a href="terms.html">利用規約</a>

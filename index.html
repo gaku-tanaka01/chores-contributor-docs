@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
-  <title>家事貢献記録bot｜家事をしたら、LINEでひとこと。</title>
+  <meta name="description" content="家事貢献記録botの使い方。LINEで家事を報告し、ポイントを確認する方法を紹介します。">
+  <meta name="theme-color" content="#fcfeff">
+  <title>家事貢献記録bot｜LINEで家事を記録する</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="brand-icon.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
@@ -15,39 +16,46 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="index.html#how-to-use">使い方</a>
-        <a href="commands.html">コマンド</a>
+        <a href="commands.html" aria-label="コマンド一覧">コマンド</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     
 <section class="container home-hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">家事をしたら、<br><span>LINEでひとこと。</span></h1>
-    <p>いつもの<span class="keep-together">LINEグループ</span>に家事を報告すると、<span class="keep-together">ポイント</span>が貯まります。</p>
-    <nav class="actions" aria-label="ガイドの主なページ">
-      <a class="button" href="#how-to-use">はじめ方</a>
-      <a class="button button-outline" href="commands.html">コマンド一覧</a>
-      <a class="button button-outline" href="tasks.html">タスク一覧</a>
-      <a class="button button-outline" href="ranking.html">週間ランキング</a>
+    <p class="hero-lead"><span class="keep-together">LINEグループ</span>で家事を報告。<br>記録とポイントを共有できます。</p>
+    <nav class="hero-nav" aria-label="ガイドの主なページ">
+      <div class="hero-actions">
+        <a class="button button-primary start-link" href="#how-to-use">はじめ方 <span aria-hidden="true">↓</span></a>
+        <a class="button button-outline" href="commands.html">コマンド一覧</a>
+      </div>
+      
+      <div class="hero-shortcuts">
+        <a href="tasks.html">タスク一覧 <span aria-hidden="true">→</span></a>
+        <a href="ranking.html">週間ランキング <span aria-hidden="true">→</span></a>
+      </div>
+      
     </nav>
   </div>
-  <div class="hero-demo">
-    <img src="kitchen.webp" width="1200" height="800" alt="">
-    <div class="demo-chat">
-      <p class="demo-label">LINEでの会話例</p>
-      <p class="message sent">@家事貢献記録bot 皿洗い</p>
-      <div class="reply">
-        <img class="brand-mark" src="brand-icon.png" width="26" height="26" alt="">
-        <p class="message received">180ポイントが追加されました。<br>現在180ポイント</p>
+
+  <figure class="exchange" aria-labelledby="exchange-title">
+    <img class="exchange-photo" src="kitchen.webp" width="1200" height="800" fetchpriority="high" alt="">
+    <figcaption class="exchange-card">
+      <p class="exchange-label" id="exchange-title"><img src="brand-icon.png" width="22" height="22" alt="">LINEでの会話例</p>
+      <div class="exchange-send"><code class="message-example" translate="no"><span class="mention" translate="no">@家事貢献記録bot</span> <span class="message-text">皿洗い</span></code></div>
+      <div class="reply-message">
+        <p><strong class="keep-together">180ポイント</strong>が追加されました。</p>
+        <p class="reply-total">現在180ポイント</p>
       </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="onboarding" id="how-to-use" aria-labelledby="start-title">
@@ -55,37 +63,51 @@
     <h2 id="start-title">最初の家事を記録する</h2>
     <ol class="steps" role="list">
       <li>
-        <h3>Botをグループに招待</h3>
-        <p>運用者のリンクかQRコードでBotを友だち追加し、LINEグループに招待します。</p>
+        <h3>BotをLINEグループに招待する</h3>
+        <p>運用者が共有したリンクかQRコードでBotを友だち追加し、家事を記録したいグループに招待します。</p>
       </li>
       <li>
-        <h3>やった家事を送る</h3>
-        <p><code>@</code> を入力して候補からBotを選び、スペースの後に <code>皿洗い</code> と送ります。</p>
+        <h3>家事の名前を送る</h3>
+        <p>グループで <kbd translate="no">@</kbd> を入力し、候補から<span class="keep-together">「家事貢献記録bot」</span>を選びます。</p>
+        <p>続けてスペースと <kbd translate="no">皿洗い</kbd> を入力して送ります。</p>
       </li>
       <li>
-        <h3>返信でポイントを確認</h3>
-        <p>Botが加算ポイントと今週の合計を返信します。初期設定では、皿洗いは180ポイントです。</p>
+        <h3>返信でポイントを確かめる</h3>
+        <p>追加ポイントと今週の合計が届きます。皿洗いの初期設定は180ポイントです。</p>
       </li>
     </ol>
   </div>
 </section>
 
-<section class="container weekly" id="features" aria-labelledby="weekly-title">
-  <div>
-    <h2 id="weekly-title">一週間の家事を<br>振り返る。</h2>
-    <p>集計は月曜始まりです。</p>
-  </div>
-  <nav class="quick-commands" aria-label="よく使うコマンド">
-    <a href="commands.html#me"><span>自分のポイントと内訳</span><code class="command-key">me</code></a>
-    <a href="commands.html#top"><span>グループの週間順位</span><code class="command-key">top</code></a>
-    <a href="commands.html#task"><span>タスク一覧と配点</span><code class="command-key">task</code></a>
-  </nav>
+
+<nav class="container reading-page quick" aria-labelledby="quick-title">
+  <h2 id="quick-title">よく使う操作</h2>
+  <ul class="quick-links">
+    <li><a href="commands.html#取消"><span>直前の記録を取り消す</span><code class="command-key" translate="no">取消</code></a></li>
+    <li><a href="commands.html#me"><span>今週の自分のポイントを見る</span><code class="command-key" translate="no">me</code></a></li>
+    <li><a href="commands.html#top"><span>グループの週間順位を見る</span><code class="command-key" translate="no">top</code></a></li>
+  </ul>
+</nav>
+
+
+
+<section class="container reading-page examples" id="features" aria-labelledby="examples-title">
+  <h2 id="examples-title">配点と順位の表示例</h2>
+  <ul class="example-links">
+    
+    <li><a href="tasks.html"><span><strong>タスク一覧</strong><small>登録済みの家事と、それぞれの配点</small></span></a></li>
+    
+    
+    <li><a href="ranking.html"><span><strong>週間ランキング</strong><small>月曜から日曜までのポイントの推移</small></span></a></li>
+    
+  </ul>
 </section>
 
-<aside class="container policy-note" id="safety" aria-label="サービスの運営とデータの取り扱い">
-  <details>
+
+<aside class="container reading-page policy-note" id="safety" aria-label="サービスの運営とデータの取り扱い">
+  <details class="disclosure-panel">
     <summary class="disclosure">安全性と運営ポリシー</summary>
-    <div>
+    <div class="disclosure-content">
       <p>家事の記録と可視化のためのBotです。外部サービスへの誘導や広告配信は目的としていません。自動通知は必要最低限にし、ポイントは金銭や報酬と連動しません。</p>
       <p>賭博・金融商品・医療行為などの機能はありません。LINEプラットフォームの利用規約・ガイドラインに沿ってご利用ください。</p>
       <p>家事内容・ポイント・ユーザーIDなど、サービス提供に必要な情報を扱います。取得した情報の取り扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
@@ -97,8 +119,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" loading="lazy" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav aria-label="サービス情報">
         <a href="terms.html">利用規約</a>

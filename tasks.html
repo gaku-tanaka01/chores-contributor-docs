@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="家族や同居人と、いつものLINEグループで家事を記録。家事貢献記録botの使い方。">
+  <meta name="description" content="登録済みの家事と配点の表示例です。家事の名前や別名で検索できます。">
+  <meta name="theme-color" content="#fcfeff">
   <title>タスク一覧｜家事貢献記録bot</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="brand-icon.png" sizes="180x180">
@@ -15,59 +16,59 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="index.html#how-to-use">使い方</a>
-        <a href="commands.html">コマンド</a>
+        <a href="commands.html" aria-label="コマンド一覧">コマンド</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     
 <div class="container inner-page reading-page" data-filter>
   <header class="page-intro">
     <h1>タスク一覧</h1>
-    <p>作者自身のグループの設定例です。自分のグループの配点は、LINEで <code>task</code> を送ると見られます。</p>
+    <p>作者自身のグループの設定例です。自分のグループの配点は、LINEで <a href="commands.html#task"><code translate="no">task</code></a> を送ると確認できます。</p>
   </header>
   
   <form class="search-form" role="search" data-filter-form hidden>
     <label for="task-search">家事を探す</label>
     <div class="search-controls">
-      <input type="search" id="task-search" placeholder="例：皿洗い、洗濯" autocomplete="off">
-      <button class="button button-outline" type="reset">クリア</button>
+      <input type="search" id="task-search" name="q" aria-controls="task-results" placeholder="例：皿洗い、洗濯" autocomplete="off">
+      <button class="search-clear" type="reset" hidden>クリア</button>
     </div>
     <p class="search-status" role="status"></p>
   </form>
-  <div class="table-frame" data-filter-group>
+  <div class="table-frame" id="task-results" data-filter-group>
     <table class="data-table">
       <thead>
         <tr><th scope="col">タスク名</th><th scope="col" class="numeric">ポイント</th></tr>
       </thead>
       <tbody>
         
-        <tr data-filter-item data-search-terms="ごはんづくり, ごはん作り, ご飯づくり, ご飯作り, 夕飯, 料理, 晩ご飯, 調理"><th scope="row">ごはん作り</th><td class="numeric"><strong>300</strong></td></tr>
+        <tr data-filter-item data-search-terms="ごはんづくり, ごはん作り, ご飯づくり, ご飯作り, 夕飯, 料理, 晩ご飯, 調理"><th scope="row">ごはん作り</th><td class="numeric">300</td></tr>
         
-        <tr data-filter-item data-search-terms="ごみ, ゴミ, ごみだし, ゴミ出し"><th scope="row">ゴミ出し</th><td class="numeric"><strong>50</strong></td></tr>
+        <tr data-filter-item data-search-terms="ごみ, ゴミ, ごみだし, ゴミ出し"><th scope="row">ゴミ出し</th><td class="numeric">50</td></tr>
         
-        <tr data-filter-item data-search-terms="といれ, トイレ, といれそうじ, トイレそうじ, トイレ掃除, トイレ清掃"><th scope="row">トイレ掃除</th><td class="numeric"><strong>400</strong></td></tr>
+        <tr data-filter-item data-search-terms="といれ, トイレ, といれそうじ, トイレそうじ, トイレ掃除, トイレ清掃"><th scope="row">トイレ掃除</th><td class="numeric">400</td></tr>
         
-        <tr data-filter-item data-search-terms="台所排水溝"><th scope="row">台所排水溝</th><td class="numeric"><strong>80</strong></td></tr>
+        <tr data-filter-item data-search-terms="台所排水溝"><th scope="row">台所排水溝</th><td class="numeric">80</td></tr>
         
-        <tr data-filter-item data-search-terms="ゆか, ゆかそうじ, 床, 床掃除, 床清掃"><th scope="row">床掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        <tr data-filter-item data-search-terms="ゆか, ゆかそうじ, 床, 床掃除, 床清掃"><th scope="row">床掃除</th><td class="numeric">200</td></tr>
         
-        <tr data-filter-item data-search-terms="せんたく, せんたくもの, せんたく物, 洗濯, 洗濯物"><th scope="row">洗濯(ドラム式)</th><td class="numeric"><strong>100</strong></td></tr>
+        <tr data-filter-item data-search-terms="せんたく, せんたくもの, せんたく物, 洗濯, 洗濯物"><th scope="row">洗濯(ドラム式)</th><td class="numeric">100</td></tr>
         
-        <tr data-filter-item data-search-terms="せんめんだい, せんめんだいそうじ, 洗面台, 洗面台掃除, 洗面台清掃"><th scope="row">洗面台掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        <tr data-filter-item data-search-terms="せんめんだい, せんめんだいそうじ, 洗面台, 洗面台掃除, 洗面台清掃"><th scope="row">洗面台掃除</th><td class="numeric">200</td></tr>
         
-        <tr data-filter-item data-search-terms="さらあらい, 洗いもの, 洗い物, 皿洗い"><th scope="row">皿洗い</th><td class="numeric"><strong>180</strong></td></tr>
+        <tr data-filter-item data-search-terms="さらあらい, 洗いもの, 洗い物, 皿洗い"><th scope="row">皿洗い</th><td class="numeric">180</td></tr>
         
-        <tr data-filter-item data-search-terms="かいもの, 買いもの, 買い出し, 買い物, 買出し"><th scope="row">買い出し</th><td class="numeric"><strong>250</strong></td></tr>
+        <tr data-filter-item data-search-terms="かいもの, 買いもの, 買い出し, 買い物, 買出し"><th scope="row">買い出し</th><td class="numeric">250</td></tr>
         
-        <tr data-filter-item data-search-terms="ふろ, ふろそうじ, 風呂, 風呂掃除, 風呂清掃"><th scope="row">風呂掃除</th><td class="numeric"><strong>150</strong></td></tr>
+        <tr data-filter-item data-search-terms="ふろ, ふろそうじ, 風呂, 風呂掃除, 風呂清掃"><th scope="row">風呂掃除</th><td class="numeric">150</td></tr>
         
-        <tr data-filter-item data-search-terms="排水溝風呂, 風呂の排水溝, 風呂排水溝"><th scope="row">風呂排水溝</th><td class="numeric"><strong>300</strong></td></tr>
+        <tr data-filter-item data-search-terms="排水溝風呂, 風呂の排水溝, 風呂排水溝"><th scope="row">風呂排水溝</th><td class="numeric">300</td></tr>
         
       </tbody>
     </table>
@@ -80,8 +81,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="brand-icon.png" width="36" height="36" alt="">
-        <span>家事貢献記録bot</span>
+        <img class="brand-mark" src="brand-icon.png" width="32" height="32" loading="lazy" alt="">
+        <span translate="no">家事貢献記録bot</span>
       </a>
       <nav aria-label="サービス情報">
         <a href="terms.html">利用規約</a>

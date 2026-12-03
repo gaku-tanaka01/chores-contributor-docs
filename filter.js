@@ -27,13 +27,22 @@ for (const root of document.querySelectorAll('[data-filter]')) {
       group.hidden = !group.querySelector('[data-filter-item]:not([hidden])');
     }
     if (nav) nav.hidden = words.length > 0;
-    clear.disabled = input.value === '';
+    clear.hidden = input.value === '';
     status.textContent = words.length === 0 ? ''
       : count > 0 ? `${count}件`
       : '見つかりませんでした。別の言葉で探してください。';
   }
 
-  function openLinkedCommand() {
+  function updateURL({ keepHash = false } = {}) {
+    const url = new URL(window.location.href);
+    const query = input.value.trim();
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    if (!keepHash) url.hash = '';
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }
+
+  function openLinkedItem() {
     let id;
     try {
       id = decodeURIComponent(window.location.hash.slice(1));
@@ -41,19 +50,31 @@ for (const root of document.querySelectorAll('[data-filter]')) {
       return;
     }
     const linked = document.getElementById(id);
-    if (linked instanceof HTMLDetailsElement && root.contains(linked)) linked.open = true;
+    if (!linked || !root.contains(linked) || !linked.matches('details[data-filter-item], [data-filter-group]')) return;
+    if (linked.closest('[hidden]')) {
+      input.value = '';
+      update();
+      updateURL({ keepHash: true });
+    }
+    if (linked instanceof HTMLDetailsElement) linked.open = true;
+    linked.scrollIntoView();
   }
 
-  input.addEventListener('input', update);
+  input.addEventListener('input', () => {
+    update();
+    updateURL();
+  });
   form.addEventListener('reset', event => {
     event.preventDefault();
     input.value = '';
     update();
+    updateURL();
     input.focus();
   });
   form.addEventListener('submit', event => event.preventDefault());
-  window.addEventListener('hashchange', openLinkedCommand);
-  openLinkedCommand();
-  update();
+  window.addEventListener('hashchange', openLinkedItem);
+  input.value = new URLSearchParams(window.location.search).get('q') ?? '';
   form.hidden = false;
+  update();
+  openLinkedItem();
 }
