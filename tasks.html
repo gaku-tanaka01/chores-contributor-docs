@@ -26,46 +26,55 @@
   </header>
   <main id="main">
     
-<div class="container inner-page reading-page">
+<div class="container inner-page reading-page" data-filter>
   <header class="page-intro">
     <h1>タスク一覧</h1>
-    <p>作者自身のグループの設定例です。使っているグループの配点は、LINEでBotに <code>task</code> と送ると確認できます。</p>
+    <p>作者自身のグループの設定例です。自分のグループの配点は、LINEで <code>task</code> を送ると見られます。</p>
   </header>
   
-  <div class="table-frame">
+  <form class="search-form" role="search" data-filter-form hidden>
+    <label for="task-search">家事を探す</label>
+    <div class="search-controls">
+      <input type="search" id="task-search" placeholder="例：皿洗い、洗濯" autocomplete="off">
+      <button class="button button-outline" type="reset">クリア</button>
+    </div>
+    <p class="search-status" role="status"></p>
+  </form>
+  <div class="table-frame" data-filter-group>
     <table class="data-table">
       <thead>
         <tr><th scope="col">タスク名</th><th scope="col" class="numeric">ポイント</th></tr>
       </thead>
       <tbody>
         
-        <tr><th scope="row">ごはん作り</th><td class="numeric"><strong>300</strong></td></tr>
+        <tr data-filter-item data-search-terms="ごはんづくり, ごはん作り, ご飯づくり, ご飯作り, 夕飯, 料理, 晩ご飯, 調理"><th scope="row">ごはん作り</th><td class="numeric"><strong>300</strong></td></tr>
         
-        <tr><th scope="row">ゴミ出し</th><td class="numeric"><strong>50</strong></td></tr>
+        <tr data-filter-item data-search-terms="ごみ, ゴミ, ごみだし, ゴミ出し"><th scope="row">ゴミ出し</th><td class="numeric"><strong>50</strong></td></tr>
         
-        <tr><th scope="row">トイレ掃除</th><td class="numeric"><strong>400</strong></td></tr>
+        <tr data-filter-item data-search-terms="といれ, トイレ, といれそうじ, トイレそうじ, トイレ掃除, トイレ清掃"><th scope="row">トイレ掃除</th><td class="numeric"><strong>400</strong></td></tr>
         
-        <tr><th scope="row">台所排水溝</th><td class="numeric"><strong>80</strong></td></tr>
+        <tr data-filter-item data-search-terms="台所排水溝"><th scope="row">台所排水溝</th><td class="numeric"><strong>80</strong></td></tr>
         
-        <tr><th scope="row">床掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        <tr data-filter-item data-search-terms="ゆか, ゆかそうじ, 床, 床掃除, 床清掃"><th scope="row">床掃除</th><td class="numeric"><strong>200</strong></td></tr>
         
-        <tr><th scope="row">洗濯(ドラム式)</th><td class="numeric"><strong>100</strong></td></tr>
+        <tr data-filter-item data-search-terms="せんたく, せんたくもの, せんたく物, 洗濯, 洗濯物"><th scope="row">洗濯(ドラム式)</th><td class="numeric"><strong>100</strong></td></tr>
         
-        <tr><th scope="row">洗面台掃除</th><td class="numeric"><strong>200</strong></td></tr>
+        <tr data-filter-item data-search-terms="せんめんだい, せんめんだいそうじ, 洗面台, 洗面台掃除, 洗面台清掃"><th scope="row">洗面台掃除</th><td class="numeric"><strong>200</strong></td></tr>
         
-        <tr><th scope="row">皿洗い</th><td class="numeric"><strong>180</strong></td></tr>
+        <tr data-filter-item data-search-terms="さらあらい, 洗いもの, 洗い物, 皿洗い"><th scope="row">皿洗い</th><td class="numeric"><strong>180</strong></td></tr>
         
-        <tr><th scope="row">買い出し</th><td class="numeric"><strong>250</strong></td></tr>
+        <tr data-filter-item data-search-terms="かいもの, 買いもの, 買い出し, 買い物, 買出し"><th scope="row">買い出し</th><td class="numeric"><strong>250</strong></td></tr>
         
-        <tr><th scope="row">風呂掃除</th><td class="numeric"><strong>150</strong></td></tr>
+        <tr data-filter-item data-search-terms="ふろ, ふろそうじ, 風呂, 風呂掃除, 風呂清掃"><th scope="row">風呂掃除</th><td class="numeric"><strong>150</strong></td></tr>
         
-        <tr><th scope="row">風呂排水溝</th><td class="numeric"><strong>300</strong></td></tr>
+        <tr data-filter-item data-search-terms="排水溝風呂, 風呂の排水溝, 風呂排水溝"><th scope="row">風呂排水溝</th><td class="numeric"><strong>300</strong></td></tr>
         
       </tbody>
     </table>
   </div>
   
 </div>
+<script src="filter.js" defer></script>
 
   </main>
   <footer class="site-footer">

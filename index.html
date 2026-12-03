@@ -29,11 +29,13 @@
 <section class="container home-hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">家事をしたら、<br><span>LINEでひとこと。</span></h1>
-    <p>皿洗い、ゴミ出し、お風呂掃除。<br>いつもの<span class="keep-together">LINEグループ</span>に送るだけで、<br class="desktop-break">やった家事がポイントで残ります。</p>
-    <div class="actions">
-      <a class="button" href="#how-to-use">はじめ方を見る</a>
+    <p>いつもの<span class="keep-together">LINEグループ</span>に家事を報告すると、<span class="keep-together">ポイント</span>が貯まります。</p>
+    <nav class="actions" aria-label="ガイドの主なページ">
+      <a class="button" href="#how-to-use">はじめ方</a>
       <a class="button button-outline" href="commands.html">コマンド一覧</a>
-    </div>
+      <a class="button button-outline" href="tasks.html">タスク一覧</a>
+      <a class="button button-outline" href="ranking.html">週間ランキング</a>
+    </nav>
   </div>
   <div class="hero-demo">
     <img src="kitchen.webp" width="1200" height="800" alt="">
@@ -54,15 +56,15 @@
     <ol class="steps" role="list">
       <li>
         <h3>Botをグループに招待</h3>
-        <p>運用者から共有されたリンクかQRコードでBotを友だち追加し、普段のLINEグループに招待します。</p>
+        <p>運用者のリンクかQRコードでBotを友だち追加し、LINEグループに招待します。</p>
       </li>
       <li>
         <h3>やった家事を送る</h3>
-        <p>グループで <code>@</code> を入力して、候補からBotを選びます。スペースを入れ、<code>皿洗い</code> と送信します。</p>
+        <p><code>@</code> を入力して候補からBotを選び、スペースの後に <code>皿洗い</code> と送ります。</p>
       </li>
       <li>
         <h3>返信でポイントを確認</h3>
-        <p>初期設定では皿洗いは180ポイント。加わったポイントと今週の合計が返信で分かります。</p>
+        <p>Botが加算ポイントと今週の合計を返信します。初期設定では、皿洗いは180ポイントです。</p>
       </li>
     </ol>
   </div>
@@ -71,35 +73,18 @@
 <section class="container weekly" id="features" aria-labelledby="weekly-title">
   <div>
     <h2 id="weekly-title">一週間の家事を<br>振り返る。</h2>
-    <p>集計は月曜始まり。毎日の報告がたまったら、いつものグループで確認できます。</p>
+    <p>集計は月曜始まりです。</p>
   </div>
-  <div>
-    <dl class="quick-commands">
-      <div>
-        <dt><a class="command-key" href="commands.html#me">me</a></dt>
-        <dd><strong>自分のポイントと内訳</strong><span>今週、自分が記録した家事を見返せます。</span></dd>
-      </div>
-      <div>
-        <dt><a class="command-key" href="commands.html#top">top</a></dt>
-        <dd><strong>グループの週間ランキング</strong><span>メンバーの週間ポイントを一覧で見られます。</span></dd>
-      </div>
-      <div>
-        <dt><a class="command-key" href="commands.html#task">task</a></dt>
-        <dd><strong>タスク一覧と配点</strong><span>このグループに登録されている家事と配点を確認できます。</span></dd>
-      </div>
-    </dl>
-    
-    <div class="example-links">
-      <a href="tasks.html">タスク一覧の表示例</a>
-      <a href="ranking.html">週間ランキングのサンプル</a>
-    </div>
-    
-  </div>
+  <nav class="quick-commands" aria-label="よく使うコマンド">
+    <a href="commands.html#me"><span>自分のポイントと内訳</span><code class="command-key">me</code></a>
+    <a href="commands.html#top"><span>グループの週間順位</span><code class="command-key">top</code></a>
+    <a href="commands.html#task"><span>タスク一覧と配点</span><code class="command-key">task</code></a>
+  </nav>
 </section>
 
 <aside class="container policy-note" id="safety" aria-label="サービスの運営とデータの取り扱い">
   <details>
-    <summary>安全性と運営ポリシー</summary>
+    <summary class="disclosure">安全性と運営ポリシー</summary>
     <div>
       <p>家事の記録と可視化のためのBotです。外部サービスへの誘導や広告配信は目的としていません。自動通知は必要最低限にし、ポイントは金銭や報酬と連動しません。</p>
       <p>賭博・金融商品・医療行為などの機能はありません。LINEプラットフォームの利用規約・ガイドラインに沿ってご利用ください。</p>
